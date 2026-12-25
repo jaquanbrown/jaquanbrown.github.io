@@ -65,6 +65,8 @@
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://open.spotify.com">
+<link rel="preconnect" href="https://embed-cdn.spotifycdn.com">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -145,9 +147,9 @@
 </section>
 <section class="reading" id="on-repeat"><h2>On repeat</h2>
 <!-- To change a song, edit its link: href is the Spotify track, data-start-seconds is where it starts (252 = 4:12, 69 = 1:09, 93 = 1:33). -->
-<div class="player"><a href="https://open.spotify.com/track/63adkwn3LaPHGvZzvsEXhx" data-start-seconds="252" target="_blank" rel="noopener"><span class="ink">Make Me Say It Again Girl (Parts 1 &amp; 2)</span> by The Isley Brothers</a></div>
-<div class="player"><a href="https://open.spotify.com/track/0ymLvEYKBKRlJbGwAZhOqg" data-start-seconds="69" target="_blank" rel="noopener"><span class="ink">I Like</span> by Kut Klose</a></div>
-<div class="player"><a href="https://open.spotify.com/track/1b4kqxvf4kFuB7ACj9Lvve" data-start-seconds="93" target="_blank" rel="noopener"><span class="ink">66</span> by Felo Le Tee and Myztro</a></div>
+<div class="player"><a href="https://open.spotify.com/track/63adkwn3LaPHGvZzvsEXhx" data-start-seconds="252" target="_blank" rel="noopener"><strong>Make Me Say It Again Girl (Parts 1 &amp; 2)</strong> <span>The Isley Brothers</span></a></div>
+<div class="player"><a href="https://open.spotify.com/track/0ymLvEYKBKRlJbGwAZhOqg" data-start-seconds="69" target="_blank" rel="noopener"><strong>I Like</strong> <span>Kut Klose</span></a></div>
+<div class="player"><a href="https://open.spotify.com/track/1b4kqxvf4kFuB7ACj9Lvve" data-start-seconds="93" target="_blank" rel="noopener"><strong>66</strong> <span>Felo Le Tee and Myztro</span></a></div>
 </section>
 </div>
 <footer><a class="out" href="https://www.linkedin.com/in/jaquanjaybrown/" target="_blank" rel="noopener"><span class="ink">LinkedIn</span></a><a class="out" href="https://github.com/jaquanbrown" target="_blank" rel="noopener"><span class="ink">GitHub</span></a><a class="out" href="mailto:jaquanb@umich.edu"><span class="ink">Email</span></a></footer>
@@ -384,12 +386,11 @@ compactTimeline();
 mobileLayout.addEventListener('change',compactTimeline);
 })();
 </script><script id="on-repeat-script">
-// Turns the "On repeat" links into Spotify players as soon as the visitor starts scrolling, so they're ready when reached. Nothing plays until the visitor presses play.
+// Shows each "On repeat" link as a dark card, then puts Spotify's player over it once the rest of the page has loaded. Nothing plays until the visitor presses play.
 (()=>{
-const section=document.getElementById('on-repeat');
-const songs=[...section.querySelectorAll('.player a')];
+const songs=[...document.querySelectorAll('#on-repeat .player a')];
+const nameOf=song=>[...song.children].map(part=>part.textContent).join(' by ');
 const players=[];
-let loading=false;
 let done=false;
 function standardPlayers(){
   if(done) return;
@@ -397,10 +398,11 @@ function standardPlayers(){
   for(const song of songs){
     const frame=document.createElement('iframe');
     frame.src=song.href.replace('/track/','/embed/track/')+'?theme=0';
-    frame.title='Spotify player: '+song.textContent;
+    frame.title='Spotify player: '+nameOf(song);
     frame.height=80;
     frame.allow='encrypted-media; clipboard-write; fullscreen; picture-in-picture';
-    song.replaceWith(frame);
+    frame.addEventListener('load',()=>song.remove());
+    song.after(frame);
   }
 }
 function timedPlayers(spotify){
@@ -412,9 +414,12 @@ function addTimedPlayer(spotify,song){
   const startSeconds=Number(song.dataset.startSeconds)||0;
   const box=song.parentElement;
   const slot=document.createElement('div');
-  song.replaceWith(slot);
+  song.after(slot);
   spotify.createController(slot,{url:song.href,width:'100%',height:80,theme:'dark'},controller=>{
-    box.querySelector('iframe').title='Spotify player: '+song.textContent;
+    const frame=box.querySelector('iframe');
+    frame.title='Spotify player: '+nameOf(song);
+    frame.loading='eager';
+    controller.addListener('ready',()=>song.remove());
     const player={controller,playing:false};
     players.push(player);
     let checked=false;
@@ -432,8 +437,6 @@ function addTimedPlayer(spotify,song){
   });
 }
 function load(){
-  if(loading) return;
-  loading=true;
   window.onSpotifyIframeApiReady=timedPlayers;
   const script=document.createElement('script');
   script.src='https://open.spotify.com/embed/iframe-api/v1';
@@ -441,10 +444,8 @@ function load(){
   document.body.append(script);
   setTimeout(standardPlayers,8000);
 }
-addEventListener('scroll',load,{once:true,passive:true});
-new IntersectionObserver((entries,watcher)=>{
-  if(entries.some(entry=>entry.isIntersecting)){watcher.disconnect();load();}
-},{rootMargin:'400px'}).observe(section);
+if(document.readyState==='complete') load();
+else addEventListener('load',load,{once:true});
 })();
 </script>
 </body></html>

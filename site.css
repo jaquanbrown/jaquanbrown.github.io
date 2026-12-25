@@ -243,9 +243,14 @@ header .phonebio a .ink{display:inline}
 .work #bip{padding-top:1.2rem}
 }
 
-#on-repeat .player{max-width:34rem;min-height:80px;margin-top:.55em}
+#on-repeat .player{position:relative;max-width:34rem;height:80px;margin-top:.55em;border-radius:12px;background:#1f1f1f;font-size:1rem}
+#on-repeat .player a{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.15rem;padding:0 1rem 0 88px;border-radius:12px;color:#fff;font-size:.875rem;line-height:1.25;text-decoration:none}
+#on-repeat .player a::before{content:"";position:absolute;left:8px;top:8px;width:64px;height:64px;border-radius:8px;background:#333}
+#on-repeat .player a:is(:hover,:focus-visible) strong{text-decoration:underline}
+#on-repeat .player strong{font-weight:600}
+#on-repeat .player span{color:#b3b3b3;font-size:.8125rem}
 #on-repeat .player+.player{margin-top:.75rem}
-#on-repeat iframe{display:block;width:100%;border:0}
+#on-repeat iframe{position:absolute;inset:0;display:block;width:100%;border:0}
 @media(max-width:920px){
 #on-repeat{border-top:1px solid #d4cfc6;padding-top:1.55rem;scroll-margin-top:1rem}
 }
