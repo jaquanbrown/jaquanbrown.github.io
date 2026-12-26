@@ -20,48 +20,71 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ProfilePage",
-  "url": "https://jaquanbrown.com/",
-  "mainEntity": {
-    "@type": "Person",
-    "@id": "https://jaquanbrown.com/#person",
-    "name": "Ja’Quan Brown",
-    "alternateName": [
-      "Jay Brown",
-      "Jaquan Brown"
-    ],
-    "url": "https://jaquanbrown.com/",
-    "image": {
-      "@type": "ImageObject",
-      "url": "https://jaquanbrown.com/assets/ja-quan-brown.webp",
-      "width": 720,
-      "height": 1080,
-      "caption": "Ja’Quan Brown"
-    },
-    "jobTitle": "Analytics Engineer",
-    "alumniOf": {
-      "@type": "CollegeOrUniversity",
-      "name": "University of Michigan",
-      "url": "https://umich.edu/"
-    },
-    "affiliation": {
-      "@type": "EducationalOrganization",
-      "name": "University of Michigan School of Information",
-      "url": "https://www.si.umich.edu/",
-      "parentOrganization": {
-        "@type": "CollegeOrUniversity",
-        "name": "University of Michigan",
-        "url": "https://umich.edu/"
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "url": "https://jaquanbrown.com/",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://jaquanbrown.com/#person",
+        "name": "Ja’Quan Brown",
+        "alternateName": [
+          "Jaquan Brown",
+          "Jay Brown",
+          "Ja'Quan Brown"
+        ],
+        "url": "https://jaquanbrown.com/",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://jaquanbrown.com/assets/ja-quan-brown.webp",
+          "width": 720,
+          "height": 1080,
+          "caption": "Ja’Quan Brown"
+        },
+        "jobTitle": "Analytics Engineer",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Michigan",
+          "url": "https://umich.edu/"
+        },
+        "affiliation": {
+          "@type": "EducationalOrganization",
+          "name": "University of Michigan School of Information",
+          "url": "https://www.si.umich.edu/",
+          "parentOrganization": {
+            "@type": "CollegeOrUniversity",
+            "name": "University of Michigan",
+            "url": "https://umich.edu/"
+          }
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/jaquanjaybrown/",
+          "https://github.com/jaquanbrown",
+          "https://www.instagram.com/jaquanjaybrown/",
+          "https://www.facebook.com/jaquanjaybrown/",
+          "https://devpost.com/jaquanbrown"
+        ]
       }
     },
-    "sameAs": [
-      "https://www.linkedin.com/in/jaquanjaybrown/",
-      "https://github.com/jaquanbrown",
-      "https://devpost.com/jaquanbrown",
-      "https://www.facebook.com/jaquanjaybrown/",
-      "https://www.instagram.com/jaquanjaybrown/"
-    ]
-  }
+    {
+      "@type": "Organization",
+      "@id": "https://brownintelligencepartners.com/#organization",
+      "name": "Brown Intelligence Partners",
+      "url": "https://brownintelligencepartners.com/",
+      "founder": {
+        "@id": "https://jaquanbrown.com/#person"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://joinrio.social/#website",
+      "name": "Rio",
+      "url": "https://joinrio.social/",
+      "creator": {
+        "@id": "https://jaquanbrown.com/#person"
+      }
+    }
+  ]
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
