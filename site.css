@@ -7,6 +7,7 @@
   --paper:#faf8f4;
   --ink:#191817;
   --soft:#424047;
+  --muted:#7d7a75;
   --maize:#f9e99d;
   --rust:#b53712;
   --line:#c9c5bc;
@@ -70,8 +71,8 @@ article>h2{font-family:var(--serif);font-size:clamp(1.125rem,1.7vw,1.53rem)}
 .career,.history,.earlier,.leadership{width:100%}
 .career summary{min-height:44px;cursor:pointer;list-style:none}
 .career summary::-webkit-details-marker{display:none}
-.career summary::after{content:"+";width:1.35rem;align-self:center;text-align:center;color:var(--rust);font-size:1.3rem;font-weight:500;line-height:1}
-.career details[open]>summary::after{content:"−"}
+.career summary::after{content:"+";width:1.35rem;align-self:center;text-align:center;color:var(--muted);font-size:1.3rem;font-weight:500;line-height:1}
+.career [open]>summary::after{content:"−";color:var(--rust)}
 .career summary:is(:hover,:focus-visible)::after{display:inline-grid;place-items:center;height:1.35rem;border-radius:50%;background:var(--maize);color:var(--ink)}
 
 .history{font-size:clamp(1.0625rem,1.26vw,1.125rem)}
@@ -194,8 +195,8 @@ footer .quiet{color:var(--soft);font-weight:400}
   .bio[open]{padding-bottom:.75rem}
   .bio summary{display:flex;align-items:center;gap:.42em;width:fit-content;min-height:44px;font-size:.96rem;font-weight:550;cursor:pointer;list-style:none}
   .bio summary::-webkit-details-marker{display:none}
-  .bio summary::after{content:"+";color:var(--rust);font-size:1.2rem}
-  .bio[open] summary::after{content:"−"}
+  .bio summary::after{content:"+";color:var(--muted);font-size:1.2rem}
+  .bio[open] summary::after{content:"−";color:var(--rust)}
   .jump{margin-top:-1.25rem}
 
   .history,.examples{font-size:1rem}
