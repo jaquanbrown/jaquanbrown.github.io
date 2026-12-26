@@ -263,3 +263,4 @@ header .phonebio a .ink{display:inline}
 #bookshelf li>a{overflow-wrap:anywhere}
 #bookshelf li>span{display:block;margin-top:.1rem;font-size:.92em;text-align:left}
 #bookshelf li>span::before{content:none}
+footer .quiet{color:var(--soft);font-weight:400}
