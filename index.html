@@ -91,6 +91,8 @@
 <link rel="preconnect" href="https://open.spotify.com">
 <link rel="preconnect" href="https://embed-cdn.spotifycdn.com">
 <link rel="stylesheet" href="site.css">
+<!-- blocking="render" keeps phones from briefly showing the full work history before it folds. -->
+<script src="site.js" defer blocking="render"></script>
 <script src="analytics.js" defer></script>
 </head>
 <body>
@@ -100,17 +102,17 @@
 <p>I earned my bachelor’s degree at the <a href="https://www.si.umich.edu/" target="_blank" rel="noopener"><span class="ink">University of Michigan</span> <span class="ink">School of Information</span></a>, where I’m now pursuing a master’s in applied data science.</p>
 <p>Outside of work, I enjoy <a href="#bookshelf"><span class="ink">reading</span></a>, playing chess, and accidentally walking half-marathons with the same three songs <a href="#on-repeat"><span class="ink">on repeat</span></a>.</p></div><div class="phonebio"><p>I’m an analytics engineer based in Detroit, originally from Pontiac, Michigan. My work focuses on data architecture, infrastructure modernization and the design of scalable data systems.</p><details class="bio"><summary>More about me</summary><p>I’m interested in how technology and the laws that govern it shape the way people live, work and make decisions.</p>
 <p>I earned my bachelor’s degree at the <a href="https://www.si.umich.edu/" target="_blank" rel="noopener"><span class="ink">University of Michigan</span> <span class="ink">School of Information</span></a>, where I’m now pursuing a master’s in applied data science.</p>
-<p>Outside of work, I enjoy <a href="#bookshelf"><span class="ink">reading</span></a>, playing chess, and accidentally walking half-marathons with the same three songs <a href="#on-repeat"><span class="ink">on repeat</span></a>.</p></details></div></div><span class="portrait"><img alt="Ja’Quan Brown in a navy suit" width="720" height="1080" fetchpriority="high" srcset="assets/ja-quan-brown-360.webp 360w, assets/ja-quan-brown.webp 720w" sizes="(max-width:920px) 30vw, 360px" src="assets/ja-quan-brown.webp"></span></header>
+<p>Outside of work, I enjoy <a href="#bookshelf"><span class="ink">reading</span></a>, playing chess, and accidentally walking half-marathons with the same three songs <a href="#on-repeat"><span class="ink">on repeat</span></a>.</p></details></div></div><span class="portrait"><img alt="Ja’Quan Brown in a navy suit" width="720" height="1080" fetchpriority="high" srcset="assets/ja-quan-brown-cutout-360.webp 360w, assets/ja-quan-brown-cutout.webp 720w" sizes="(max-width:920px) 30vw, 360px" src="assets/ja-quan-brown-cutout.webp"></span></header>
 <nav class="jump" aria-label="On this page"><a href="#work">Work</a><a href="#bip">BIP</a><a href="#projects">Projects</a><a href="#bookshelf">Reading</a></nav>
 <section class="work" aria-label="Projects and experience">
 
-<article class="portfolio" id="projects"><h2>Selected projects</h2>
+<article class="portfolio" id="projects" tabindex="-1"><h2>Selected projects</h2>
 <ul>
-<li><a class="out" href="https://joinrio.social/me" target="_blank" rel="noopener noreferrer"><span class="ink">Rio</span></a><p>Helps adults build lasting friendships through small groups that meet in person.</p></li>
-<li><a class="out" href="https://foster-navigator.jay-a84.workers.dev/" target="_blank" rel="noopener"><span class="ink">Foster Parent Navigator</span></a><p>Answers foster parents’ licensing questions with the Michigan rule behind each answer.</p></li>
-<li><a class="out" href="https://github.com/jaquanbrown/NoteBook" target="_blank" rel="noopener"><span class="ink">NoteBook</span></a><p>Helps students find faculty who share their research interests.</p></li>
+<li><a href="https://joinrio.social/me" target="_blank" rel="noopener noreferrer"><span class="ink">Rio</span></a><p>Helps adults build lasting friendships through small groups that meet in person.</p></li>
+<li><a href="https://foster-navigator.jay-a84.workers.dev/" target="_blank" rel="noopener"><span class="ink">Foster Parent Navigator</span></a><p>Answers foster parents’ licensing questions with the Michigan rule behind each answer.</p></li>
+<li><a href="https://github.com/jaquanbrown/NoteBook" target="_blank" rel="noopener"><span class="ink">NoteBook</span></a><p>Helps students find faculty who share their research interests.</p></li>
 </ul></article>
-<article id="work" class="career"><h2>Professional work</h2><div class="history">
+<article id="work" class="career" tabindex="-1"><h2>Professional work</h2><div class="history recent">
 <details class="entry">
   <summary><strong>Brooklyn Data</strong><small>Jan 2027</small><span>Incoming Senior Analytics Engineer</span></summary>
   <div class="examples"><div>What drew me to consulting was the chance to work directly with clients. I want to understand how different businesses make decisions and where better data could help.</div></div>
@@ -123,6 +125,10 @@
   <summary><strong>North American Bancard</strong><small>2022–23</small><span>Data Engineering Analyst</span></summary>
   <div class="examples"><div>At Bancard, I got to see what goes into a report long before anyone opens it. Bringing data from Salesforce and Oracle into Snowflake drew me deeper into data engineering.</div></div>
 </details>
+</div>
+<details class="earlier" open>
+<summary><span class="more">Full history</span><span class="less">Show less</span></summary>
+<div class="history">
 <details class="entry">
   <summary><strong>University of Michigan</strong><small>2020–21</small><span>Data Engineering Research Assistant</span></summary>
   <div class="examples"><div>At the School of Information, I saw how much time researchers spent collecting and preparing data. I started looking for parts of that work our team could automate.</div><div><b>Data Science Fellow · 2019</b><br>On Tandem, a tool for student teams, I got to compare what students told us with how they used different versions of the product.</div><div><b>Undergraduate Research Fellow · 2018</b><br>I explored how atmospheric rivers move over time by tracing their paths in climate data with Python.</div></div>
@@ -157,11 +163,12 @@
 </details>
 </div>
 </details>
-<a class="out" href="mailto:jaquanb@umich.edu?subject=R%C3%A9sum%C3%A9%20request" aria-label="Request my résumé by email" title="Request by email"><span class="ink">Résumé</span></a></article>
-<article id="bip"><h2>Brown Intelligence Partners</h2><p>I founded Brown Intelligence Partners, an independent data consultancy based in Detroit.</p><p>Its applied research initiative, Civic Intelligence, uses data to better understand civic challenges.</p><a class="out" href="https://brownintelligencepartners.com" target="_blank" rel="noopener noreferrer"><span class="ink">More about BIP</span></a></article></section>
+</details>
+<a href="mailto:jaquanb@umich.edu?subject=R%C3%A9sum%C3%A9%20request" aria-label="Request my résumé by email" title="Request by email"><span class="ink">Résumé</span></a></article>
+<article id="bip" tabindex="-1"><h2>Brown Intelligence Partners</h2><p>I founded Brown Intelligence Partners, an independent data consultancy based in Detroit.</p><p>Its applied research initiative, Civic Intelligence, uses data to better understand civic challenges.</p><a href="https://brownintelligencepartners.com" target="_blank" rel="noopener noreferrer"><span class="ink">More about BIP</span></a></article></section>
 
 <div class="pair">
-<section class="reading" id="bookshelf"><h2>What I’m reading</h2>
+<section class="reading" id="bookshelf" tabindex="-1"><h2>What I’m reading</h2>
 <ul>
 <li><a href="https://doi.org/10.1086/225469" target="_blank" rel="noopener"><span class="ink">The Strength of Weak Ties</span></a><span>Mark Granovetter</span></li>
 <li><a href="https://www.penguinrandomhouse.com/books/24312/the-power-broker-pulitzer-prize-winner-by-robert-a-caro/" target="_blank" rel="noopener"><span class="ink">The Power Broker</span></a><span>Robert Caro</span></li>
@@ -176,301 +183,7 @@
 <div class="player"><a href="https://open.spotify.com/track/1b4kqxvf4kFuB7ACj9Lvve" data-start-seconds="93" target="_blank" rel="noopener"><strong>66</strong> <span>Felo Le Tee and Myztro</span></a></div>
 </section>
 </div>
-<footer><a class="out" href="https://www.linkedin.com/in/jaquanjaybrown/" target="_blank" rel="noopener"><span class="ink">LinkedIn</span></a><a class="out" href="https://github.com/jaquanbrown" target="_blank" rel="noopener"><span class="ink">GitHub</span></a><a class="out" href="mailto:jaquanb@umich.edu"><span class="ink">Email</span></a><a class="quiet" href="privacy/"><span class="ink">Privacy</span></a></footer>
+<footer><a href="https://www.linkedin.com/in/jaquanjaybrown/" target="_blank" rel="noopener"><span class="ink">LinkedIn</span></a><a href="https://github.com/jaquanbrown" target="_blank" rel="noopener"><span class="ink">GitHub</span></a><a href="mailto:jaquanb@umich.edu"><span class="ink">Email</span></a><a class="quiet" href="privacy/"><span class="ink">Privacy</span></a></footer>
 </main>
-<!--Copyright 2019 IBM Corp. All rights reserved. IBMPlexSans-Italic[wdth,wght].ttf: Copyright 2019 IBM Corp. All rights reserved.
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
-
-
-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting - - in part or in whole - - any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-
-Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-ThinItalic.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-ExtraLight.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-ExtraLightItalic.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-Light.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-LightItalic.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-Regular.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-Italic.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-Medium.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-MediumItalic.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-SemiBold.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-SemiBoldItalic.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-Bold.ttf: Copyright 2020 IBM Corp. All rights reserved. IBMPlexSerif-BoldItalic.ttf: Copyright 2020 IBM Corp. All rights reserved.
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
-
-
-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
-- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting - - in part or in whole - - any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
---><script>
-const mobileLayout = matchMedia('(max-width:920px)');
-const workSection = document.querySelector('.work');
-const projectsColumn = document.querySelector('#projects');
-function arrangeColumns(){
-  if(mobileLayout.matches) workSection.append(projectsColumn);
-  else workSection.prepend(projectsColumn);
-}
-arrangeColumns();
-mobileLayout.addEventListener('change',arrangeColumns);
-</script><script>
-document.querySelectorAll('.jump a').forEach(link=>link.addEventListener('click',event=>{
- event.preventDefault();
- const section=document.getElementById(link.hash.slice(1));
- section.tabIndex=-1;
- section.focus({preventScroll:true});
- section.scrollIntoView({block:'start'});
-}));
-</script><script>
-const jumpNav=document.querySelector('.jump');
-new ResizeObserver(()=>document.documentElement.style.setProperty('--jump-height',jumpNav.offsetHeight+'px')).observe(jumpNav);
-</script><script>
-(()=>{
-const work=document.getElementById('work'), list=work.querySelector('.history'), leadership=work.querySelector('.leadership');
-const older=[...list.children].slice(3);
-const panel=document.createElement('details');
-panel.className='earlier';
-panel.innerHTML='<summary><span class="more">Full history</span><span class="less">Show less</span></summary><div class="history"></div>';
-const extra=panel.querySelector('.history');
-function compactTimeline(){
-  work.classList.toggle('compact',mobileLayout.matches);
-  if(mobileLayout.matches){
-    list.after(panel);
-    extra.append(...older);
-    panel.append(leadership);
-  }else{
-    list.append(...older);
-    list.after(leadership);
-    panel.remove();
-  }
-}
-compactTimeline();
-mobileLayout.addEventListener('change',compactTimeline);
-})();
-</script><script id="on-repeat-script">
-// Shows each "On repeat" link as a dark card, then puts Spotify's player over it once the rest of the page has loaded. Nothing plays until the visitor presses play.
-(()=>{
-const songs=[...document.querySelectorAll('#on-repeat .player a')];
-const nameOf=song=>[...song.children].map(part=>part.textContent).join(' by ');
-const players=[];
-let done=false;
-function standardPlayers(){
-  if(done) return;
-  done=true;
-  for(const song of songs){
-    const frame=document.createElement('iframe');
-    frame.src=song.href.replace('/track/','/embed/track/')+'?theme=0';
-    frame.title='Spotify player: '+nameOf(song);
-    frame.height=80;
-    frame.allow='encrypted-media; clipboard-write; fullscreen; picture-in-picture';
-    frame.addEventListener('load',()=>song.remove());
-    song.after(frame);
-  }
-}
-function timedPlayers(spotify){
-  if(done) return;
-  done=true;
-  for(const song of songs) addTimedPlayer(spotify,song);
-}
-function addTimedPlayer(spotify,song){
-  const startSeconds=Number(song.dataset.startSeconds)||0;
-  const box=song.parentElement;
-  const slot=document.createElement('div');
-  song.after(slot);
-  spotify.createController(slot,{url:song.href,width:'100%',height:80,theme:'dark'},controller=>{
-    const frame=box.querySelector('iframe');
-    frame.title='Spotify player: '+nameOf(song);
-    frame.loading='eager';
-    controller.addListener('ready',()=>song.remove());
-    const player={controller,playing:false};
-    players.push(player);
-    let checked=false;
-    controller.addListener('playback_update',({data})=>{
-      if(!data.isPaused&&!player.playing){
-        // Only one song plays at a time.
-        for(const other of players) if(other!==player&&other.playing) other.controller.pause();
-      }
-      player.playing=!data.isPaused;
-      if(checked||data.isPaused||data.isBuffering||!data.duration) return;
-      checked=true;
-      // Visitors who aren't signed in get a short preview, which ends before the start time.
-      if(data.duration>startSeconds*1000) controller.seek(startSeconds);
-    });
-  });
-}
-function load(){
-  window.onSpotifyIframeApiReady=timedPlayers;
-  const script=document.createElement('script');
-  script.src='https://open.spotify.com/embed/iframe-api/v1';
-  script.onerror=standardPlayers;
-  document.body.append(script);
-  setTimeout(standardPlayers,8000);
-}
-if(document.readyState==='complete') load();
-else addEventListener('load',load,{once:true});
-})();
-</script>
-</body></html>
-
+</body>
+</html>
