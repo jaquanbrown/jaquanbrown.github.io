@@ -107,6 +107,20 @@ article>h2{font-family:var(--serif);font-size:clamp(1.125rem,1.7vw,1.53rem)}
 #bookshelf a{overflow-wrap:anywhere}
 #bookshelf li>span{display:block;margin-top:.1rem;font-size:.92em}
 
+/* Links to past reading and past songs */
+.past{display:block;width:fit-content;margin-top:1.75rem;color:var(--soft);font-size:.92em}
+.past[hidden]{display:none}
+
+/* On wide screens the two lists share rows, so they start and end on the same lines however many items each one has.
+   The negative margins trim the blank space above the first title and below the last author. */
+@media(min-width:921px){
+  .reading{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+  #bookshelf ul,.songs{display:flex;flex-direction:column;justify-content:space-between;gap:.75rem;margin-top:.55rem}
+  #bookshelf ul{margin-block:calc(.55rem - .36em) -.28em}
+  #bookshelf li{padding:0}
+  #on-repeat .player{margin-top:0}
+}
+
 /* Each song link is a dark card until Spotify's player loads over it. */
 .player{position:relative;max-width:34rem;height:80px;margin-top:.55em;border-radius:12px;background:#1f1f1f;font-size:1rem}
 .player+.player{margin-top:.75rem}
