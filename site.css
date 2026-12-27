@@ -190,7 +190,7 @@ footer .quiet{color:var(--soft);font-weight:400}
   header h1{max-width:4.7em;margin:0;font-size:clamp(2.35rem,12.5vw,4.2rem);line-height:.98;letter-spacing:-.052em}
   .portrait{grid-area:1/2}
   header .fullbio{display:none}
-  .phonebio{display:block;grid-column:1/-1;padding-top:1rem;border-top:1px solid var(--line)}
+  .phonebio{display:block;grid-column:1/-1;padding:1rem 0;border-top:1px solid var(--line)}
   .phonebio p{font-size:1.02rem;line-height:1.48}
   .bio[open]{padding-bottom:.75rem}
   .bio summary{display:flex;align-items:center;gap:.42em;width:fit-content;min-height:44px;font-size:.96rem;font-weight:550;cursor:pointer;list-style:none}
