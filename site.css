@@ -48,13 +48,26 @@ a:is(:hover,:focus-visible) .ink,
 .leadership>summary:is(:hover,:focus-visible) .ink{--band:var(--maize)}
 
 /* Header */
-header{display:grid;grid-template-columns:1fr 22.4%;align-items:center;gap:4.6%;border-bottom:1px solid var(--line)}
+header{display:grid;grid-template-columns:1fr 22.4%;align-items:center;gap:0 4.6%;border-bottom:1px solid var(--line)}
 header>div{padding-bottom:1.5em}
 header p{max-width:34em;font-size:1.12em;line-height:1.46;text-wrap:pretty;color:var(--soft)}
 header p+p{margin-top:.7em}
+.about p:first-child{color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;margin-top:.85em;font-size:1.12em}
+.links a{font-weight:550}
+.links li+li::before{content:"·";margin-inline:.5em}
 .portrait{align-self:end}
 .portrait img{display:block;width:100%;height:auto}
-.jump,.phonebio{display:none}
+.jump{display:none}
+
+/* "More about me". On phones it's a full-width row. On wider screens it sits under the contact links. */
+.bio{grid-column:1/-1;border-top:1px solid var(--line)}
+.bio summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-weight:550;cursor:pointer;list-style:none}
+.bio summary::-webkit-details-marker{display:none}
+.bio summary::after{content:"+";width:1.35rem;text-align:center;color:var(--muted);font-size:1.3rem;font-weight:500;line-height:1}
+.bio[open] summary::after{content:"−";color:var(--rust)}
+.bio summary:is(:hover,:focus-visible)::after{display:inline-grid;place-items:center;height:1.35rem;border-radius:50%;background:var(--maize);color:var(--ink)}
+.bio>div{padding:.2rem 0 1.5rem}
 
 /* Projects, work and BIP */
 .work{display:grid;grid-template-columns:25fr 44fr 29fr;gap:3%;align-items:start}
@@ -112,6 +125,17 @@ article>h2{font-family:var(--serif);font-size:clamp(1.125rem,1.7vw,1.53rem)}
 .past{display:block;width:fit-content;margin-top:1.75rem;color:var(--soft);font-size:.92em}
 .past[hidden]{display:none}
 
+/* The middle row is exactly as tall as the closed toggle. The portrait stands on it, so it stays put when the bio opens below. */
+@media(min-width:601px){
+  header{--toggle:calc(44px + .9rem);grid-template-rows:auto var(--toggle) auto}
+  header>div{grid-area:1/1;align-self:start;padding-bottom:.55rem}
+  .portrait{grid-area:1/2/3/3}
+  .bio{grid-area:2/1/4/2;border:0}
+  .bio summary{justify-content:flex-start;gap:.3em;width:fit-content;min-height:44px;margin-bottom:.9rem}
+  .bio>div{padding:0 0 1.6rem;margin-top:-.45rem}
+}
+@media(min-width:921px){header>div{padding-bottom:1.1rem}}
+
 /* On wide screens the two lists share rows, so they start and end on the same lines however many items each one has.
    The negative margins trim the blank space above the first title and below the last author. */
 @media(min-width:921px){
@@ -143,10 +167,12 @@ footer .quiet{color:var(--soft);font-weight:400}
 /* Tablets and phones: one column with a sticky section menu */
 @media(max-width:920px){
   main{width:min(88%,36rem);gap:1.65rem}
-  header{grid-template-columns:1fr 30.24%;gap:4%;border:0}
+  header{grid-template-columns:1fr 30.24%;gap:0 4%;border:0}
   header>div{padding-bottom:1.2rem}
   header p{max-width:32em;font-size:1em;overflow-wrap:anywhere}
 
+  .links{font-size:1em}
+  .links a{display:inline-flex;align-items:center;min-height:44px}
   .jump{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-top:-1.65rem;border-block:1px solid var(--line);background:var(--paper)}
   .jump a{display:grid;place-items:center;min-width:44px;min-height:46px;font-size:.96rem;text-decoration:none}
   .jump a:first-child{justify-items:start}
@@ -189,15 +215,13 @@ footer .quiet{color:var(--soft);font-weight:400}
   header>div{display:contents}
   header h1{max-width:4.7em;margin:0;font-size:clamp(2.35rem,12.5vw,4.2rem);line-height:.98;letter-spacing:-.052em}
   .portrait{grid-area:1/2}
-  header .fullbio{display:none}
-  .phonebio{display:block;grid-column:1/-1;padding:1rem 0;border-top:1px solid var(--line)}
-  .phonebio p{font-size:1.02rem;line-height:1.48}
-  .bio[open]{padding-bottom:.75rem}
-  .bio summary{display:flex;align-items:center;gap:.42em;width:fit-content;min-height:44px;font-size:.96rem;font-weight:550;cursor:pointer;list-style:none}
-  .bio summary::-webkit-details-marker{display:none}
-  .bio summary::after{content:"+";color:var(--muted);font-size:1.2rem}
-  .bio[open] summary::after{content:"−";color:var(--rust)}
-  .jump{margin-top:-1.25rem}
+  .about{grid-column:1/-1;padding:1rem 0 .45rem;border-top:1px solid var(--line)}
+  header p{font-size:1.02rem;line-height:1.48}
+  .about p:first-child{font-size:1.25rem;line-height:1.4}
+  .bio summary{min-height:48px;font-size:.96rem}
+  .bio>div{padding-bottom:1rem}
+  .links{margin-top:.35rem}
+  .jump{margin-top:-1.65rem}
 
   .history,.examples{font-size:1rem}
   .entry{padding:0 0 1.15rem 1.15rem}
