@@ -1,4 +1,3 @@
-// Google Analytics for jaquanbrown.com. Local previews aren't counted.
 (() => {
   const ID = 'G-ZBZ3HBZVJX';
   const isLive = ['jaquanbrown.com', 'www.jaquanbrown.com'].includes(location.hostname);
@@ -7,7 +6,6 @@
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { window.dataLayer.push(arguments); };
 
-  // No ad tracking for anyone, and no analytics cookies in Europe, the UK or Switzerland.
   gtag('consent', 'default', {
     ad_storage: 'denied',
     ad_user_data: 'denied',
@@ -26,7 +24,6 @@
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.append(script);
 
-  // Count clicks on Email and Résumé. The email address itself is never sent.
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="mailto:"]');
     if (link) gtag('event', 'email_click', { link_name: link.textContent.trim() });

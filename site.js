@@ -1,5 +1,3 @@
-// On phones, Projects comes after BIP and older jobs start folded behind "Full history".
-// Projects is moved in the page itself, not only with CSS, so screen readers and the Tab key follow the visible order.
 const phone = matchMedia('(max-width:920px)');
 const work = document.querySelector('.work');
 const projects = document.querySelector('#projects');
@@ -13,7 +11,6 @@ function arrangePage() {
 arrangePage();
 phone.addEventListener('change', arrangePage);
 
-// Shows each "On repeat" link as a dark card, then puts Spotify's player over it once the rest of the page has loaded. Nothing plays until the visitor presses play.
 (()=>{
 const songs=[...document.querySelectorAll('#on-repeat .player a')];
 const nameOf=song=>[...song.children].map(part=>part.textContent).join(' by ');
@@ -52,13 +49,11 @@ function addTimedPlayer(spotify,song){
     let checked=false;
     controller.addListener('playback_update',({data})=>{
       if(!data.isPaused&&!player.playing){
-        // Only one song plays at a time.
         for(const other of players) if(other!==player&&other.playing) other.controller.pause();
       }
       player.playing=!data.isPaused;
       if(checked||data.isPaused||data.isBuffering||!data.duration) return;
       checked=true;
-      // Visitors who aren't signed in get a short preview, which ends before the start time.
       if(data.duration>startSeconds*1000) controller.seek(startSeconds);
     });
   });
