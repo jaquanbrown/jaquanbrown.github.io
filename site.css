@@ -4,7 +4,7 @@
 @font-face{font-family:"IBM Plex Serif";src:url(assets/plex-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 
 :root{
-  --paper:#faf8f4;
+  --paper:#ffffff;
   --ink:#191817;
   --soft:#424047;
   --muted:#7d7a75;
