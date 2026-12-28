@@ -73,9 +73,10 @@ header p+p{margin-top:.7em}
 .work{display:grid;grid-template-columns:25fr 44fr 29fr;gap:3%;align-items:start}
 article{display:flex;flex-direction:column;align-items:start;min-width:0}
 article>h2{font-family:var(--serif);font-size:clamp(1.125rem,1.7vw,1.53rem)}
-.portfolio li,#bip>p,#bip>a{font-size:clamp(1rem,1.18vw,1.125rem);line-height:1.46}
+.portfolio li,.portfolio>a,#bip>p,#bip>a{font-size:clamp(1rem,1.18vw,1.125rem);line-height:1.46}
 .portfolio li+li{margin-top:1.125rem}
-.portfolio a{font-weight:600}
+.portfolio li a{font-weight:600}
+.portfolio>a{margin-top:.95em}
 .portfolio p{margin-top:.3em;text-wrap:pretty}
 #bip>p{color:var(--soft);text-wrap:pretty}
 #bip>p+p{margin:.55em 0 .95em}
@@ -187,6 +188,7 @@ footer .quiet{color:var(--soft);font-weight:400}
   #bip>p+p{margin:.35em 0 .75em}
   .portfolio a,#bip>a,.career>a,footer a{display:inline-flex;align-items:center;min-height:44px}
   .portfolio li+li{margin-top:.5rem}
+  .portfolio>a{margin-top:.4rem}
   .portfolio p{margin-top:0}
 
   .career{display:grid;grid-template-columns:1fr auto;column-gap:.45rem}
