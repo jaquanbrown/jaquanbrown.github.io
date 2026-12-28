@@ -79,7 +79,7 @@ article>h2{font-family:var(--serif);font-size:clamp(1.125rem,1.7vw,1.53rem)}
 .portfolio>a{margin-top:.95em}
 .portfolio p{margin-top:.3em;text-wrap:pretty}
 #bip>p{color:var(--soft);text-wrap:pretty}
-#bip>p+p{margin:.55em 0 .95em}
+#bip>p{margin-bottom:.95em}
 
 /* Work history */
 .career,.history,.earlier,.leadership{width:100%}
@@ -185,7 +185,7 @@ footer .quiet{color:var(--soft);font-weight:400}
   article>h2{margin-bottom:.72em;font-size:clamp(1.38rem,6.3vw,1.65rem);letter-spacing:-.03em}
   #bip,.portfolio,.reading{padding-top:1.55rem;border-top:1px solid var(--line-soft)}
   #bip{padding-top:1.2rem}
-  #bip>p+p{margin:.35em 0 .75em}
+  #bip>p{margin-bottom:.4em}
   .portfolio a,#bip>a,.career>a,footer a{display:inline-flex;align-items:center;min-height:44px}
   .portfolio li+li{margin-top:.5rem}
   .portfolio>a{margin-top:.4rem}
