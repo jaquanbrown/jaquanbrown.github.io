@@ -56,12 +56,19 @@ header p+p{margin-top:.7em}
 .portrait img{display:block;width:100%;height:auto}
 .jump{display:none}
 
+/* + / − toggle: drawn as two bars so it stays centered in the hover bubble */
+:is(.bio,.career) summary::after{
+  --bar:linear-gradient(currentColor,currentColor) center no-repeat;
+  content:"";flex:none;align-self:center;width:22px;height:22px;border-radius:50%;
+  background:var(--bar),var(--bar);background-size:10px 2px,2px 10px;
+  color:var(--muted);
+}
+:is(.bio,.career *)[open]>summary::after{background-size:10px 2px,0 0;color:var(--rust)}
+:is(.bio,.career) summary:is(:hover,:focus-visible)::after{background-color:var(--maize);color:var(--ink)}
+
 .bio{grid-column:1/-1;border-top:1px solid var(--line)}
 .bio summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;font-weight:550;cursor:pointer;list-style:none}
 .bio summary::-webkit-details-marker{display:none}
-.bio summary::after{content:"+";width:1.35rem;text-align:center;color:var(--muted);font-size:1.3rem;font-weight:500;line-height:1}
-.bio[open] summary::after{content:"−";color:var(--rust)}
-.bio summary:is(:hover,:focus-visible)::after{display:inline-grid;place-items:center;height:1.35rem;border-radius:50%;background:var(--maize);color:var(--ink)}
 .bio>div{padding:.2rem 0 1.5rem}
 
 .work{display:grid;grid-template-columns:25fr 44fr 29fr;gap:3%;align-items:start}
@@ -78,9 +85,6 @@ article>h2{font-family:var(--serif);font-size:clamp(1.125rem,1.7vw,1.53rem)}
 .career,.history,.earlier,.leadership{width:100%}
 .career summary{min-height:44px;cursor:pointer;list-style:none}
 .career summary::-webkit-details-marker{display:none}
-.career summary::after{content:"+";width:1.35rem;align-self:center;text-align:center;color:var(--muted);font-size:1.3rem;font-weight:500;line-height:1}
-.career [open]>summary::after{content:"−";color:var(--rust)}
-.career summary:is(:hover,:focus-visible)::after{display:inline-grid;place-items:center;height:1.35rem;border-radius:50%;background:var(--maize);color:var(--ink)}
 
 .history{font-size:clamp(1.0625rem,1.26vw,1.125rem)}
 .recent{margin-top:.15em}
@@ -184,7 +188,6 @@ footer .quiet{color:var(--soft);font-weight:400}
   .recent .entry:last-child::before{content:none}
   .entry strong,.examples{overflow-wrap:anywhere}
   .earlier>summary{display:flex;align-items:center;gap:.35em;width:fit-content;max-width:calc(100% - 6rem);font-size:.94rem;font-weight:550}
-  .earlier>summary::after{font-size:1.15rem}
   .earlier[open]>summary .more,.earlier:not([open])>summary .less{display:none}
   .earlier>.history{margin-top:.65rem}
   .leadership{margin-bottom:0}
