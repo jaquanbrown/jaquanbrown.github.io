@@ -24,8 +24,26 @@
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.append(script);
 
+  // Links to count by name in Google Analytics.
+  // Left: part of the link's address. Right: the name shown in reports.
+  const namedLinks = {
+    'mailto:': 'email_click',
+    'open.spotify.com/playlist': 'playlist_click',
+    'linkedin.com/in/': 'linkedin_click',
+    'github.com/jaquanbrown': 'github_click',
+    'joinrio.social': 'rio_click',
+    'foster-navigator': 'foster_navigator_click',
+    'brownintelligencepartners.com': 'bip_click',
+  };
+
   document.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="mailto:"]');
-    if (link) gtag('event', 'email_click', { link_name: link.textContent.trim() });
+    const link = event.target.closest('a');
+    if (!link) return;
+
+    for (const address in namedLinks) {
+      if (link.href.includes(address)) {
+        gtag('event', namedLinks[address], { link_name: link.textContent.trim() });
+      }
+    }
   });
 })();
